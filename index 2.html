@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FinLeague | Агрегатор банковских услуг</title>
+    <!-- Google Fonts & базовые стили -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FEFCF5;  /* светлый теплый фон */
+            color: #2D2A24;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* Золотистая палитра */
+        :root {
+            --gold-primary: #C5A028;
+            --gold-light: #E4C257;
+            --gold-dark: #A27E2A;
+            --gold-soft: #F2E6C9;
+            --text-dark: #2E2B26;
+            --text-muted: #5A5448;
+            --bg-card: #FFFFFF;
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.02), 0 4px 8px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.04);
+            --border-light: rgba(197, 160, 40, 0.2);
+        }
+
+        /* Типография – золотистые акценты */
+        h1, h2, h3, .logo, .nav-links a, .btn, .highlight {
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--gold-dark);
+            border-left: 5px solid var(--gold-primary);
+            padding-left: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-subhead {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header & навигация */
+        header {
+            background: rgba(254, 252, 245, 0.96);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-light);
+            transition: all 0.2s;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: color 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold-primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.6rem;
+            background: none;
+            border: none;
+            color: var(--gold-primary);
+            cursor: pointer;
+        }
+
+        /* Секции */
+        section {
+            padding: 5rem 0;
+        }
+
+        .hero {
+            padding-top: 3rem;
+            padding-bottom: 4rem;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gold-soft);
+            color: var(--gold-dark);
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin: 1.5rem 0;
+            max-width: 550px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(105deg, var(--gold-primary), var(--gold-light));
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 48px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(197, 160, 40, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(197, 160, 40, 0.25);
+            background: linear-gradient(105deg, var(--gold-dark), var(--gold-primary));
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--gold-dark);
+        }
+
+        .stat span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image i {
+            font-size: 12rem;
+            color: var(--gold-soft);
+            text-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        /* О нас карточки */
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            flex: 1;
+            min-width: 240px;
+            transition: all 0.25s;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold-light);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .team-quote {
+            background: var(--gold-soft);
+            border-radius: 32px;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-left: 8px solid var(--gold-primary);
+        }
+
+        /* Контакты */
+        .contacts-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: white;
+            border-radius: 40px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        .contacts-info {
+            flex: 2;
+        }
+
+        .contacts-info p {
+            margin: 1rem 0;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-dark);
+        }
+
+        .contacts-info i {
+            width: 2rem;
+            font-size: 1.4rem;
+            color: var(--gold-primary);
+        }
+
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(95deg, #1E96C9, #28b0f0);
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: 0.2s;
+        }
+
+        .telegram-link i {
+            font-size: 1.4rem;
+            width: auto;
+            color: white;
+        }
+
+        .telegram-link:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        .contact-card {
+            flex: 1.2;
+            background: #FEF9ED;
+            border-radius: 32px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .contact-card h4 {
+            color: var(--gold-primary);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* футер */
+        footer {
+            border-top: 1px solid var(--border-light);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* адаптив */
+        @media (max-width: 880px) {
+            .navbar {
+                padding: 1rem;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            h1 {
+                font-size: 2.4rem;
+            }
+            h2 {
+                font-size: 1.9rem;
+            }
+            .hero-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .container {
+                padding: 0 1.5rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: #FFFEF9;
+                width: 80%;
+                height: calc(100vh - 70px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 1.8rem;
+                box-shadow: 4px 0 20px rgba(0,0,0,0.05);
+                transition: 0.3s;
+                z-index: 99;
+                border-right: 1px solid var(--border-light);
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .contacts-wrapper {
+                flex-direction: column;
+            }
+        }
+
+        /* активная ссылка при скролле */
+        .nav-links a.active-link {
+            color: var(--gold-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--gold-primary);
+            padding-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">Fin<span>League</span></div>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="nav-item">Главная</a>
+            <a href="#about" class="nav-item">О нас</a>
+            <a href="#contacts" class="nav-item">Контакты</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Главная секция -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">Ваш проводник в мире банковских услуг 🧭</div>
+                <h1>FinLeague: умный агрегатор банковских продуктов</h1>
+                <p class="hero-desc">
+                    Расчётный счёт для бизнеса, дебетовая карта с жирным кэшбэком, кредит на развитие — 
+                    мы поможем выбрать лучший вариант среди десятков банков-партнёров. Без скрытых комиссий и головной боли.
+                </p>
+                <a href="#contacts" class="btn">Получить консультацию <i class="fas fa-arrow-right"></i></a>
+                <div class="hero-stats">
+                    <div class="stat">50+ <span>банков-партнёров</span></div>
+                    <div class="stat">2 000+ <span>довольных клиентов</span></div>
+                    <div class="stat">до 4.5% <span>кэшбэк по картам</span></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-handshake"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- О нас секция -->
+    <section id="about">
+        <div class="container">
+            <h2>О FinLeague</h2>
+            <div class="section-subhead">
+                Мы — современная IT-компания, которая связывает частников и предпринимателей с лучшими банковскими предложениями. 
+                Не банк, а ваш личный эксперт и агрегатор финансовых продуктов.
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Сравнение тарифов</h3>
+                    <p>Анализируем условия десятков банков, находим самые выгодные ставки и комиссии под ваш бизнес или личные финансы.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-file-signature"></i></div>
+                    <h3>Помощь с документами</h3>
+                    <p>Скажете, какие документы нужны — мы подскажем, как быстро открыть счёт или оформить кредит без лишних визитов.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Прозрачность</h3>
+                    <p>Никаких скрытых условий. Показываем реальные тарифы, комиссии и выгоды. FinLeague работает честно.</p>
+                </div>
+            </div>
+            <div class="team-quote">
+                <i class="fas fa-quote-left" style="color: var(--gold-primary); font-size: 1.8rem; opacity: 0.7;"></i>
+                <p style="font-size: 1.1rem; margin-top: 0.5rem;">
+                    «Представьте: нужно открыть расчётный счёт, получить дебетовку с кэшбэком или кредит на развитие. 
+                    Сразу куча вопросов — какой банк выбрать? Где тарифы ниже? FinLeague превращает этот хаос в простое, 
+                    быстрое и выгодное решение.»
+                </p>
+                <p style="margin-top: 1rem; font-weight: 500;">— Команда FinLeague</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты (только почта + телеграм, без телефона) -->
+    <section id="contacts">
+        <div class="container">
+            <h2>Контакты</h2>
+            <div class="contacts-wrapper">
+                <div class="contacts-info">
+                    <p><i class="fas fa-envelope"></i> finleague_off@mail.ru</p>
+                    <p><i class="fab fa-telegram-plane"></i> Быстрая связь через Telegram</p>
+                    <a href="https://t.me/fin_league" target="_blank" class="telegram-link" rel="noopener noreferrer">
+                        <i class="fab fa-telegram-plane"></i> Написать в Telegram
+                    </a>
+                    <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #8a826e;">
+                        <i class="fas fa-clock"></i> Отвечаем в течение нескольких часов. Пишите, поможем подобрать банк!
+                    </p>
+                </div>
+                <div class="contact-card">
+                    <h4>Почему выбирают нас?</h4>
+                    <p style="margin-bottom: 1rem;">Бесплатная консультация, поддержка на всех этапах оформления и доступ к эксклюзивным предложениям от банков-партнёров.</p>
+                    <i class="fas fa-gem" style="font-size: 2rem; color: var(--gold-primary); opacity: 0.8;"></i>
+                    <p style="margin-top: 0.8rem;"><strong>FinLeague — ваш проводник 🧭</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 FinLeague — современная IT-компания, агрегатор банковских услуг. Все права защищены.</p>
+        <p style="margin-top: 0.4rem;"><i class="fas fa-compass" style="color: #C5A028;"></i> Помогаем выбрать лучший банк для бизнеса и жизни</p>
+    </div>
+</footer>
+
+<script>
+    // мобильное меню
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinksDiv = document.getElementById('navLinks');
+    
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+            navLinksDiv.classList.toggle('active');
+            const icon = mobileBtn.querySelector('i');
+            if (navLinksDiv.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+
+    // Закрыть меню при клике на ссылку
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach(link => {
+        link.addEventListener('click', () => {
+            if (navLinksDiv.classList.contains('active')) {
+                navLinksDiv.classList.remove('active');
+                if (mobileBtn) {
+                    const icon = mobileBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+        });
+    });
+
+    // Активная секция при скролле
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-item');
+    
+    function updateActiveSection() {
+        let current = '';
+        const scrollPosition = window.scrollY + 150;
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active-link');
+            const href = link.getAttribute('href').substring(1);
+            if (href === current) {
+                link.classList.add('active-link');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveSection);
+    window.addEventListener('load', updateActiveSection);
+    
+    // Плавный скролл для ссылок
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === "#" || targetId === "") return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                history.pushState(null, null, targetId);
+            }
+        });
+    });
+</script>
+</body>
+</html>
